@@ -1,0 +1,45 @@
+name: release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Version markers match the tag
+        run: tools/release/check-version.sh "${GITHUB_REF_NAME#v}"
+
+      - name: Tests
+        run: |
+          (cd tools/mina-check && node --test test/*.test.mjs)
+          (cd adapters/pi/pi-mina-nudge && node --experimental-strip-types --test test/*.test.ts)
+          node tools/mina-check/mina-check.mjs --mina examples/mina --strict
+
+      - name: GitHub release with MINA.md attached
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tools/release/release-notes.sh "${GITHUB_REF_NAME#v}" > notes.md
+          gh release create "$GITHUB_REF_NAME" MINA.md adapters/claude-code/mina-agent.md \
+            --title "Mina $GITHUB_REF_NAME" --notes-file notes.md
+
+      - name: Publish mina-check to npm (only when the NPM_TOKEN secret is set)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then echo "NPM_TOKEN not set; skipping npm publish"; exit 0; fi
+          cp LICENSE tools/mina-check/LICENSE
+          cd tools/mina-check && npm publish --provenance --access public

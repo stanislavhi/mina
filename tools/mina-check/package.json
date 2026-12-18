@@ -1,0 +1,26 @@
+{
+  "name": "mina-check",
+  "version": "0.1.0",
+  "description": "Mechanical checks for a Mina folder: pointers, links, map, size, and Mina files whose code changed since their last update.",
+  "keywords": ["mina", "ai-coding", "documentation", "llm", "claude-code", "agents-md", "lint"],
+  "homepage": "https://github.com/stanislavhi/mina/tree/main/tools/mina-check",
+  "bugs": "https://github.com/stanislavhi/mina/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stanislavhi/mina.git",
+    "directory": "tools/mina-check"
+  },
+  "author": "Stanislav Hiznicenco",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "mina-check": "./mina-check.mjs"
+  },
+  "files": ["core.mjs", "git.mjs", "mina-check.mjs", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.3"
+  }
+}
