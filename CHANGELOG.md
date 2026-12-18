@@ -12,6 +12,10 @@ Before 1.0.0, a minor version may also include breaking changes; they are called
 
 ## [Unreleased]
 
+### Fixed
+
+- The release workflow updates a release that already exists for the tag (title, notes, attached `MINA.md` and `mina-agent.md`) instead of failing.
+
 ## [0.1.0] - 2026-12-18
 
 First public release.

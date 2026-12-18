@@ -33,8 +33,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tools/release/release-notes.sh "${GITHUB_REF_NAME#v}" > notes.md
-          gh release create "$GITHUB_REF_NAME" MINA.md adapters/claude-code/mina-agent.md \
-            --title "Mina $GITHUB_REF_NAME" --notes-file notes.md
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            # A release made by hand for this tag gets the same title, notes and files.
+            gh release edit "$GITHUB_REF_NAME" --title "Mina $GITHUB_REF_NAME" --notes-file notes.md
+            gh release upload "$GITHUB_REF_NAME" MINA.md adapters/claude-code/mina-agent.md --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" MINA.md adapters/claude-code/mina-agent.md \
+              --title "Mina $GITHUB_REF_NAME" --notes-file notes.md
+          fi
 
       - name: Publish mina-check to npm (only when the NPM_TOKEN secret is set)
         env:
