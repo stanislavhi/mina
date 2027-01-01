@@ -2,11 +2,10 @@
 
 <h1 align="center">Mina</h1>
 
-Durable project knowledge for AI coding assistants. Markdown files in your repo that the assistant owns, maintains, and reads whenever a task touches an area — so it operates like it designed the system instead of reverse-engineering it from source every time.
+Durable project knowledge for AI coding assistants. Markdown files in your repo that the assistant owns, maintains, and reads whenever a task touches an area.
 
-Tool-agnostic. Works with any assistant that can read files (Copilot, Claude Code, Pi, whatever you switch to next quarter). No vendor memory, no lock-in.
+Tool-agnostic. Works with any assistant that can read files (Copilot, Claude Code, Pi). 
 
-Mina is a working method, not a blockchain: it is unrelated to the Mina Protocol cryptocurrency.
 
 ## The problem
 
@@ -28,13 +27,13 @@ If a Mina ever starts feeling like that 500-line monster, decompose it. Don't ap
 
 ## Core model
 
-**You own the outcome.** The assistant is a fast executor with broad theory and zero judgment — a junior who types at 200wpm and makes confident mistakes. Nothing ships unless it's fully understood, ownable, and at the bar you'd defend in review. You drive with intent; you are never pulled along by the model's choices. If the assistant disappeared, you could maintain everything it produced.
+**You own the outcome.** The assistant is a fast executor with broad theory and zero judgment. Nothing ships unless it's fully understood, ownable, and at the bar you'd defend in review. You drive with intent; you are never pulled along by the model's choices. If the assistant disappeared, you could maintain everything it produced.
 
 **The assistant writes the Mina, not you.** You never hand-author these files. Telling the model it's writing for itself forces you to surface the design intent it needs — and it captures that better than you would by hand. Documentation stops being a chore and becomes a side effect of solving problems.
 
 **Current state, not changelog.** Files describe how the system *is*, not its history. No "changed X to Y on date Z." When behaviour changes, the file is rewritten. The payoff: any session reads the Mina and gets truth, not archaeology. Changelog scraps, if you need them, go in git-ignored `mina/tmp/`.
 
-**Conversational orchestration.** You converse with the assistant like you're mentoring a colleague — stating intent, correcting course, demanding a plan before code. That back-and-forth supplies the context that makes output good and the Mina rich. You orchestrate, anchor, review, refine. You don't type implementation.
+**Conversational orchestration.** You converse with the assistant like you're mentoring a colleague — stating intent, correcting course, sometimes demanding a plan before code. That back-and-forth supplies the context that makes output good and the Mina rich. You orchestrate, anchor, review, refine. You don't type implementation.
 
 **Switch, not a dial.** Mina sessions and hand-coding don't blend within a task. Either you're hand-coding with full deliberation, or you're orchestrating end-to-end through the model. Pick one per task. After a hand-coded change, tell the assistant — it reads the diff and updates the Mina.
 
@@ -90,7 +89,7 @@ The assistant reads these facts before querying a schema or saying what a table 
 - **Anchor** (start) — reads `mina-map.md`, `summary.md`, `terminology.md`.
 - **Every task** — the map is an index, not a read. Before editing an area, the assistant opens the Mina file whose "read when" matches the task. Before writing code it lists the helpers it found to reuse (or "none found"). Before saying done it reviews its own diff against `practices.md`.
 - **Re-anchor** (mid-session) — when context drifts or you switch sub-tasks, discards speculative context and reloads from the map.
-- **Settle** (whenever work settles — you confirm it, a commit or push is made on your go, a PR is merged, or you correct the work — and at session end) — updates touched files to current state, records decisions and rejected options, strips historical narration, checks every map line has its trigger, runs [`mina-check`](./tools/mina-check) if available, graduates `tmp/` files. At session end it also writes a handover if work is unfinished.
+- **Settle** (whenever work settles — you confirm it, a commit or push is made on your go, a PR is merged, or you correct the work — and at session end) — updates touched files to current state, records decisions and rejected options, strips historical narration, checks every map line has its trigger, runs [`mina-check`](./tools/mina-check) if available, graduates `mina/tmp/` files. At session end it also writes a handover if work is unfinished.
 
 Review findings that a later session could repeat become antipatterns in `practices.md`, and every review is checked against them. If your repo does not track `mina/`, give it its own git history, and end each Mina commit with a `Code-Commit: <sha>` trailer naming the code commit it describes, so `mina-check` can tell which Mina files are outdated.
 
