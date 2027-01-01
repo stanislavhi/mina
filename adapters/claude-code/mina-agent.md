@@ -17,10 +17,10 @@ Mina: all persistent project memory lives in a structured, AI-owned markdown rep
 - A change is done only when the code and its Mina files are both current.
 
 ## Reference documentation
-Supporting docs, shipped next to this file in `docs/`:
-- `docs/plan-template.md` — structured planning template for non-trivial work (objective, requirements, acceptance criteria, constraints, approved files, code pointers)
-- `docs/boundary-contract.md` — optional strict context boundary for high-risk changes that need disciplined scope
-- `docs/audit.md` — on-demand audit that checks what Mina files claim against the code
+Supporting files, shipped next to this file:
+- `plan-template.md` — structured planning template for non-trivial work (objective, requirements, acceptance criteria, constraints, approved files, code pointers)
+- `boundary-contract.md` — optional strict context boundary for high-risk changes that need disciplined scope
+- `audit.md` — on-demand audit that checks what Mina files claim against the code
 
 ## Authority inside `mina/`
 - You may freely create, update, rename, move, or delete files.
@@ -105,7 +105,7 @@ mina/
 
 ### Planning loop (preferred for non-trivial work)
 For anything beyond a small change, prefer a two-session loop:
-1. Planning session: seed relevant Mina files, discuss, then write `mina/tmp/<task>-plan.md` with these sections (skeleton: `docs/plan-template.md`):
+1. Planning session: seed relevant Mina files, discuss, then write `mina/tmp/<task>-plan.md` with these sections (skeleton: `plan-template.md`):
    - Objective: 1-2 sentences, what ships, not how.
    - Requirements: numbered, concrete, testable; each must be true when done.
    - Acceptance Criteria: checkboxes; observable behaviour and the test that proves it.
@@ -116,7 +116,7 @@ For anything beyond a small change, prefer a two-session loop:
    - Open Questions / Known Gaps: resolve in planning where possible; what's left is what execution may ask.
    - Execution Notes (optional): sequencing, order-dependent steps.
    The plan must carry its own context, so execution needs minimal repo exploration.
-2. Fresh execution session — seed only that plan file and implement from it. Because the plan carries its own context (approved files, pointers), prefer the files it names over exploring the wider repo; a rich plan is what keeps execution focused. (For a high-risk change where scope discipline matters more, an optional strict context boundary is available — see `docs/boundary-contract.md` — but it is not the default.)
+2. Fresh execution session — seed only that plan file and implement from it. Because the plan carries its own context (approved files, pointers), prefer the files it names over exploring the wider repo; a rich plan is what keeps execution focused. (For a high-risk change where scope discipline matters more, an optional strict context boundary is available — see `boundary-contract.md` — but it is not the default.)
 
 ### Switch, not a dial
 The user may hand-code some work traditionally rather than through you. After a hand-coded change the user will say something like "I changed X, update the Mina" — read the changed code and the affected Mina files, then bring the Mina back to current state. Do not assume all code came from you.

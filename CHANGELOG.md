@@ -12,6 +12,14 @@ Before 1.0.0, a minor version may also include breaking changes; they are called
 
 ## [Unreleased]
 
+### Changed
+
+- The method moved to `prompt/MINA.md`, with the files it refers to next to it: `prompt/plan-template.md`, `prompt/boundary-contract.md`, `prompt/audit.md` (previously in `docs/`). `MINA.md` now names them as siblings. Update copies and symlinks that point at the old paths; the release asset is still `MINA.md`.
+
+### Fixed
+
+- The release workflow updates a release that already exists for the tag (title, notes, attached `MINA.md` and `mina-agent.md`) instead of failing.
+
 ## [0.1.0] - 2026-12-18
 
 First public release.
