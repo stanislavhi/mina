@@ -95,7 +95,7 @@ Review findings that a later session could repeat become antipatterns in `practi
 
 ## Using it with your tool
 
-The method is one file, [`MINA.md`](./MINA.md). Put it where your assistant reads instructions. [`adapters/`](./adapters) has ready setups:
+The method is [`prompt/MINA.md`](./prompt/MINA.md), with the three files it refers to next to it in [`prompt/`](./prompt). Put them where your assistant reads instructions. [`adapters/`](./adapters) has ready setups:
 
 - [`adapters/agents-md/`](./adapters/agents-md) — a snippet for `AGENTS.md` (Cursor, Codex, Copilot and others).
 - [`adapters/claude-code/`](./adapters/claude-code) — Claude Code agent file and launcher.
@@ -108,7 +108,7 @@ Adapters are optional conveniences. The method does not depend on any of them.
 An unfed Mina rots silently. Two optional tools catch it:
 
 - [`tools/mina-check/`](./tools/mina-check) — a dependency-free checker: broken `path:line` pointers and links, map gaps and missing triggers, oversized files, and Mina files whose code changed since their last update (from git history, whether the repo tracks `mina/` or `mina/` has its own). Cheap enough for every settle, a pre-commit hook or CI.
-- [`docs/audit.md`](./docs/audit.md) — an on-demand prompt that checks what Mina files claim against the code, one boundary at a time.
+- [`prompt/audit.md`](./prompt/audit.md) — an on-demand prompt that checks what Mina files claim against the code, one boundary at a time.
 
 [`docs/engineering-rules.md`](./docs/engineering-rules.md) holds the engineering rules the author uses next to Mina (design and testability, ownership, tests first, verification, measurement integrity, comments, commits, review and debugging patterns). They are optional and independent of the method.
 
@@ -116,8 +116,8 @@ An unfed Mina rots silently. Two optional tools catch it:
 
 For non-trivial work, Mina uses a two-session loop:
 
-1. **Plan.** Produce a structured plan ([`docs/plan-template.md`](./docs/plan-template.md)) — objective, requirements, acceptance criteria, constraints, the explicit set of files execution may touch, and `path:line` pointers to authoritative code.
-2. **Execute from the plan.** A fresh session implements from the plan. For high-risk changes, an optional strict boundary is available ([`docs/boundary-contract.md`](./docs/boundary-contract.md)).
+1. **Plan.** Produce a structured plan ([`prompt/plan-template.md`](./prompt/plan-template.md)) — objective, requirements, acceptance criteria, constraints, the explicit set of files execution may touch, and `path:line` pointers to authoritative code.
+2. **Execute from the plan.** A fresh session implements from the plan. For high-risk changes, an optional strict boundary is available ([`prompt/boundary-contract.md`](./prompt/boundary-contract.md)).
 
 ## Versions
 
@@ -135,7 +135,7 @@ Built by Stanislav Hiznicenco. For questions, help adopting Mina in a team, or a
 
 ## Credits
 
-Mina extends the [Lode Coding](https://fjzeit.github.io/lode) method by FJ Zeit for engineering work. Parts of `MINA.md` come from [`fjzeit/lode`](https://github.com/fjzeit/lode) under the MIT License; see [`THIRD-PARTY-NOTICES.md`](./THIRD-PARTY-NOTICES.md).
+Mina extends the [Lode Coding](https://fjzeit.github.io/lode) method by FJ Zeit for engineering work. Parts of `prompt/MINA.md` come from [`fjzeit/lode`](https://github.com/fjzeit/lode) under the MIT License; see [`THIRD-PARTY-NOTICES.md`](./THIRD-PARTY-NOTICES.md).
 
 ## License
 

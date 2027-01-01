@@ -4,7 +4,7 @@
 
 Mina extends the Lode Coding method by FJ Zeit (https://fjzeit.github.io/lode, https://github.com/fjzeit/lode). The following files contain substantial portions of `prompts/SystemPrompt.txt` from that repository, used under its MIT License, reproduced below:
 
-- `MINA.md`
+- `prompt/MINA.md`
 - `adapters/claude-code/mina-agent.md`
 
 The rest of this repository, and the changes made to these files, are under the MIT License in `LICENSE`.

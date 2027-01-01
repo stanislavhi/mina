@@ -31,6 +31,6 @@ jobs:
       - name: Example Mina passes the checker
         run: node tools/mina-check/mina-check.mjs --mina examples/mina --strict
       - name: mina-agent.md matches MINA.md
-        run: diff <(awk 'f>=2{print} /^---$/{f++}' adapters/claude-code/mina-agent.md) MINA.md
+        run: diff <(awk 'f>=2{print} /^---$/{f++}' adapters/claude-code/mina-agent.md) prompt/MINA.md
       - name: Version markers agree
         run: tools/release/check-version.sh

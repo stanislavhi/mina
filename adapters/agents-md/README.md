@@ -1,6 +1,6 @@
 # AGENTS.md adapter (Cursor, Codex, Copilot and others)
 
-Copy `MINA.md` into the repo (for example `.agents/MINA.md`) and add this to the repo's `AGENTS.md`:
+Copy the files in [`prompt/`](../../prompt) into the repo (for example into `.agents/`, giving `.agents/MINA.md`) and add this to the repo's `AGENTS.md`:
 
 ```md
 ## Project knowledge (Mina)

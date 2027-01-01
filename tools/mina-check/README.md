@@ -7,7 +7,7 @@ node /path/to/mina/tools/mina-check/mina-check.mjs           # from anywhere ins
 node .../mina-check.mjs --mina docs/mina --strict --json                 # options
 ```
 
-Run it in the settle checklist (MINA.md, step 3), in a pre-commit hook, or in CI.
+Run it in the settle checklist (`prompt/MINA.md`, step 3), in a pre-commit hook, or in CI.
 
 ## Checks
 
@@ -35,7 +35,7 @@ The file is outdated when a covered file changed after the Mina file's last upda
 - **`mina/` has its own repository:** compares against the `Code-Commit: <sha>` trailer of the Mina file's last commit (MINA.md asks for it). Without a trailer, falls back to commit time, which can be wrong after rebases.
 - Uncommitted changes to covered code count; an uncommitted edit to the Mina file itself counts as being updated.
 
-Outdated means "look again", not "wrong": a refactor that keeps behaviour still triggers it. Use the audit ([`docs/audit.md`](../../docs/audit.md)) to check claims.
+Outdated means "look again", not "wrong": a refactor that keeps behaviour still triggers it. Use the audit ([`prompt/audit.md`](../../prompt/audit.md)) to check claims.
 
 ## Exit codes
 
